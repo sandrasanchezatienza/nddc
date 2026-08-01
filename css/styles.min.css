@@ -925,9 +925,9 @@ body.blanconegro .lightbox {
   opacity: .8;
   margin-top: 56px;
 }
-.contact-title:hover {
+/* .contact-title:hover {
   transform: rotateY(180deg);
-}
+} */
 .contact-form-card {
   flex: 1;
   min-width: 300px;
