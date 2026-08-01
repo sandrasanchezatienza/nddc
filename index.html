@@ -964,25 +964,62 @@
             cursor.classList.add('moving');
             clearTimeout(moveTimer);
             moveTimer = setTimeout(() => cursor.classList.remove('moving'), 120);
+            updateSection(e.clientY);
             if (true) {
-                points.push({x: mouseX, y: mouseY, t: Date.now(), c: rainbowColors[Math.floor(Math.random() * rainbowColors.length)]})
+                points.push({x: mouseX, y: mouseY, t: Date.now(), c: rainbow[Math.floor(Math.random() * rainbow.length)]})
                 if (points.length > 120) points.shift();
             }
         });
 
         // RAINBOW
-        const rainbow = document.getElementById('rainbow');
-        const ctx = rainbow.getContext('2d');
+        const canvas = document.getElementById('rainbow');
+        const ctx = canvas.getContext('2d');
 
         function resizeRainbow() {
-            rainbow.width = window.innerWidth;
-            rainbow.height = window.innerHeight;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
         resizeRainbow();
         window.addEventListener('resize', resizeRainbow);
 
         let points = [];
-        const rainbowColors = ['#E8A4B8', '#FF6B6B', '#FF9F43', '#FECA57', '#5BBFBF', '#54A0FF', '#A29BFE', '#E8C85A', '#00D2D3', '#FF9FF3'];
+        // const rainbowColors = ['#E8A4B8', '#FF6B6B', '#FF9F43', '#FECA57', '#5BBFBF', '#54A0FF', '#A29BFE', '#E8C85A', '#00D2D3', '#FF9FF3'];
+
+        const sectionConfig={
+            'home':                 { rainbow:['#E8A4B8','#FF6B6B','#FF9F43','#FECA57','#5BBFBF','#54A0FF','#A29BFE','#E8C85A'], cursor:'#1C1C1A' },
+            'galeria-azul':         { rainbow:['#D6F0F0','#A0D8D8','#70BFBF','#5BBFBF','#3AA0A0','#2A8080','#1A6060','#4AB5B5'], cursor:'#5BBFBF' },
+            'galeria-amarillo':     { rainbow:['#FAF3D8','#F5E8A8','#EED878','#E8C85A','#D4A830','#B88818','#F0DC80','#C89020'], cursor:'#E8C85A' },
+            'galeria-rosa':         { rainbow:['#F9D5E2','#F2B8C6','#E896AA','#D4708C','#C05070','#A83058','#ECC8D5','#E0A8BE'], cursor:'#E8A4B8' },
+            'galeria-verde':        { rainbow:['#D8F5E4','#A8E0BC','#70C490','#50A870','#308050','#185830','#B8EAC8','#40906A'], cursor:'#50A870' },
+            'galeria-rojonaranja':  { rainbow:['#FDE8D8','#FAC8A0','#F0A060','#E89050','#C87030','#A05018','#FAD0A8','#D08040'], cursor:'#E89050' },
+            'galeria-gris':         { rainbow:['#EFEFED','#D8D8D6','#B8B8B6','#989896','#787876','#585856','#383836','#C8C8C6'], cursor:'#888886' },
+            'galeria-multicolor':   { rainbow:['#E8A4B8','#5BBFBF','#E8C85A','#50A870','#E89050','#888886','#D4A0B0','#4AA0A0'], cursor:'#1C1C1A' },
+            'galeria-blanconegro':  { rainbow:['#FFFFFF','#DDDDDD','#BBBBBB','#999999','#777777','#555555','#333333','#111111'], cursor:'#555555' },
+            'bio':                  { rainbow:['#E8A4B8','#5BBFBF','#E8C85A','#50A870','#E89050','#888886','#D4A0B0','#4AA0A0'], cursor:'#1C1C1A' },
+            'contacto':             { rainbow:['#E8A4B8','#5BBFBF','#E8C85A','#50A870','#E89050','#888886','#D4A0B0','#4AA0A0'], cursor:'#1C1C1A' },
+        };
+        let currentSection = 'home';
+        let rainbow = sectionConfig['home'].rainbow;
+
+        function updateSection(y) {
+            const order = ['contacto', 'bio', 'galeria-blanconegro', 'galeria-gris', 'galeria-rojonaranja', 'galeria-verde', 'galeria-rosa', 'galeria-amarillo', 'galeria-azul', 'home'];
+            for (const id of order) {
+                const el = document.getElementById(id);
+                if (!el) continue;
+                const r = el.getBoundingClientRect();
+                if (y >= r.top && y <= r.bottom) {
+                    if (id !== currentSection){
+                        currentSection = id;
+                        const cfg = sectionConfig[id]||sectionConfig['home'];
+                        rainbow = cfg.rainbow;
+                        // Update cursor color
+                        canvas.style.borderColor = cfg.cursor;
+                        canvas.style.background = 'transparent';
+                    }
+                    return;
+                }
+            }
+        }
 
         function catmullRomSegment(ctx, p0, p1, p2, p3) {
             // Catmull-Rom to bezier conversion
@@ -994,7 +1031,7 @@
         }
 
         function drawRainbow() {
-            ctx.clearRect(0, 0, rainbow.width, rainbow.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             if (points.length > 3) {
                 const now = Date.now(); const maxAge = 1400;
                 points = points.filter(p => now - p.t < maxAge);
@@ -1067,6 +1104,34 @@
             requestAnimationFrame(animar);
         }
         animar();
+
+        // CONTACT FORM (envío sin salir de la página)
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const submitBtn = contactForm.querySelector('.contact-submit');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
+                fetch(contactForm.action, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: new FormData(contactForm)
+                }).then(() => {
+                    submitBtn.textContent = 'Enviado ✓';
+                    contactForm.reset();
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }, 3000);
+                }).catch(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                    alert('Hubo un error al enviar el mensaje. Inténtalo de nuevo.');
+                });
+            });
+        }
     </script>
 </body>
 </html>
