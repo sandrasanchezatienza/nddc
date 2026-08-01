@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandra</title>
+    <link rel="stylesheet" href="css/styles.min.css">
+    <!-- <link rel="stylesheet" href="css/bootstrap.css"> -->
+    <!-- <script src="js/bootstrap.bundle.js"></script> -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script> -->
+</head>
+<body>
+    <div id="cursor"></div>
+    <canvas id="rainbow"></canvas>
+    <nav>
+        <div id="nddc" class="nddc">NDDC</div>
+        <div style="display: flex;">
+            <button class="nav-close" id="closeBw" aria-label="CloseBW" onclick="closeBW()">
+                <img 
+                    alt="Cerrar"
+                    src="./img/close.svg"
+                    style="width: 50px;"/>
+            </button>
+            <button class="nav-menu-btn" id="navMenuBtn" aria-label="Menú">
+                <div class="menu-circle">
+                    <div class="menu-circle-dot"></div>
+                </div>
+            </button>
+        </div>
+    </nav>
+    <div class="side-menu" id="sideMenu">
+        <a href="#galeria-azul" class="menu-link" data-hcolor="#1E7AA8" onclick="closeMenu()">azul</a>
+        <a href="#galeria-amarillo" class="menu-link" data-hcolor="#E8C85A" onclick="closeMenu()">amarillo</a>
+        <a href="#galeria-rosa" class="menu-link" data-hcolor="#E8A4B8" onclick="closeMenu()">rosa</a>
+        <a href="#galeria-verde" class="menu-link" data-hcolor="#36794E" onclick="closeMenu()">verde</a>
+        <a href="#galeria-rojonaranja" class="menu-link" data-hcolor="#BF795B" onclick="closeMenu()">rojo/naranja</a>
+        <a href="#galeria-gris" class="menu-link" data-hcolor="#6B6864" onclick="closeMenu()">gris</a>
+        <a href="#galeria-multicolor" class="menu-link" data-hcolor="#7B69B1" onclick="closeMenu()">multicolor</a>
+        <a href="#galeria-blanconegro" class="menu-link" data-hcolor="#000" onclick="closeMenu();openBW();return false;">blanco/negro</a>
+        <div class="menu-contact">
+            <a href="#bio" class="menu-link" data-hcolor="rgba(255,255,255,.9)" onclick="closeMenu()">Sobre mí</a>
+            <a href="#contacto" class="menu-link" data-hcolor="rgba(255,255,255,.9)" onclick="closeMenu()">CONTACTO</a>
+            <a href="mailto:sandrasanati@gmail.com" style="line-height: 2.2; margin-top: 15px;">sandrasanati@gmail.com</a>
+            <a href="https://www.instagram.com/sandraschezz/" target="_blank" rel="noopener" style="line-height: 2.2;">@sandraschezz</a>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+    <section id="home">
+        <div class="home-container">
+            <div class="home-row anim1" id="row1"></div>
+            <div class="home-row anim2" id="row2"></div>
+            <div class="color-key">
+                <a href="#galeria-azul" class="color-key-item" data-gallery="azul" data-color="var(--azul)">
+                    <span class="color-dot dot-azul"></span>
+                </a>
+                <a href="#galeria-amarillo" class="color-key-item" data-gallery="amarillo" data-color="var(--amarillo)">
+                    <span class="color-dot dot-amarillo"></span>
+                </a>
+                <a href="#galeria-rosa" class="color-key-item" data-gallery="rosa" data-color="var(--rosa)">
+                    <span class="color-dot dot-rosa"></span>
+                </a>
+                <a href="#galeria-verde" class="color-key-item" data-gallery="verde" data-color="var(--verde)">
+                    <span class="color-dot dot-verde"></span>
+                </a>
+                <a href="#galeria-rojonaranja" class="color-key-item" data-gallery="rojonaranja" data-color="var(--rojonaranja)">
+                    <span class="color-dot dot-rojonaranja"></span>
+                </a>
+                <a href="#galeria-gris" class="color-key-item" data-gallery="gris" data-color="var(--gris)">
+                    <span class="color-dot dot-gris"></span>
+                </a>
+                <a href="#galeria-multicolor" class="color-key-item" data-gallery="multicolor" data-color="var(--multicolor)">
+                    <span class="color-dot dot-multicolor"></span>
+                </a>
+                <a href="#galeria-blanconegro" class="color-key-item" data-gallery="blanconegro" data-color="var(--blanconegro)" onclick="openBW();return false;">
+                    <span class="color-dot dot-v"></span>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-hint"><span>ver</span></div>
+    </section>
+    <section class="gallery-section" id="galeria-azul">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-azul" id="palette-swatch-azul-1"></div>
+                <div class="palette-swatch-azul" id="palette-swatch-azul-2"></div>
+                <div class="palette-swatch-azul" id="palette-swatch-azul-3"></div>
+                <div class="palette-swatch-azul" id="palette-swatch-azul-4"></div>
+                <div class="palette-swatch-azul" id="palette-swatch-azul-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-azul"></div>
+        <div class="gallery-pagination" id="pag-azul"></div>
+    </section>
+    <section class="gallery-section" id="galeria-amarillo">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-amarillo" id="palette-swatch-amarillo-1"></div>
+                <div class="palette-swatch-amarillo" id="palette-swatch-amarillo-2"></div>
+                <div class="palette-swatch-amarillo" id="palette-swatch-amarillo-3"></div>
+                <div class="palette-swatch-amarillo" id="palette-swatch-amarillo-4"></div>
+                <div class="palette-swatch-amarillo" id="palette-swatch-amarillo-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-amarillo"></div>
+        <div class="gallery-pagination" id="pag-amarillo"></div>
+    </section>
+    <section class="gallery-section" id="galeria-rosa">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-rosa" id="palette-swatch-rosa-1"></div>
+                <div class="palette-swatch-rosa" id="palette-swatch-rosa-2"></div>
+                <div class="palette-swatch-rosa" id="palette-swatch-rosa-3"></div>
+                <div class="palette-swatch-rosa" id="palette-swatch-rosa-4"></div>
+                <div class="palette-swatch-rosa" id="palette-swatch-rosa-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-rosa"></div>
+        <div class="gallery-pagination" id="pag-rosa"></div>
+    </section>
+    <section class="gallery-section" id="galeria-verde">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-verde" id="palette-swatch-verde-1"></div>
+                <div class="palette-swatch-verde" id="palette-swatch-verde-2"></div>
+                <div class="palette-swatch-verde" id="palette-swatch-verde-3"></div>
+                <div class="palette-swatch-verde" id="palette-swatch-verde-4"></div>
+                <div class="palette-swatch-verde" id="palette-swatch-verde-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-verde"></div>
+        <div class="gallery-pagination" id="pag-verde"></div>
+    </section>
+    <section class="gallery-section" id="galeria-rojonaranja">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-rojonaranja" id="palette-swatch-rojonaranja-1"></div>
+                <div class="palette-swatch-rojonaranja" id="palette-swatch-rojonaranja-2"></div>
+                <div class="palette-swatch-rojonaranja" id="palette-swatch-rojonaranja-3"></div>
+                <div class="palette-swatch-rojonaranja" id="palette-swatch-rojonaranja-4"></div>
+                <div class="palette-swatch-rojonaranja" id="palette-swatch-rojonaranja-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-rojonaranja"></div>
+        <div class="gallery-pagination" id="pag-rojonaranja"></div>
+    </section>
+    <section class="gallery-section" id="galeria-gris">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-gris" id="palette-swatch-gris-1"></div>
+                <div class="palette-swatch-gris" id="palette-swatch-gris-2"></div>
+                <div class="palette-swatch-gris" id="palette-swatch-gris-3"></div>
+                <div class="palette-swatch-gris" id="palette-swatch-gris-4"></div>
+                <div class="palette-swatch-gris" id="palette-swatch-gris-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-gris"></div>
+        <div class="gallery-pagination" id="pag-gris"></div>
+    </section>
+    <section class="gallery-section" id="galeria-multicolor">
+        <div class="gallery-header">
+            <div class="palette-circles">
+                <div class="palette-swatch-multicolor" id="palette-swatch-multicolor-1"></div>
+                <div class="palette-swatch-multicolor" id="palette-swatch-multicolor-2"></div>
+                <div class="palette-swatch-multicolor" id="palette-swatch-multicolor-3"></div>
+                <div class="palette-swatch-multicolor" id="palette-swatch-multicolor-4"></div>
+                <div class="palette-swatch-multicolor" id="palette-swatch-multicolor-5"></div>
+            </div>
+        </div>
+        <div class="photo-grid" id="grid-multicolor"></div>
+        <div class="gallery-pagination" id="pag-multicolor"></div>
+    </section>
+    <section id="bio">
+        <div class="bio-inner">
+            <div class="bio-left">
+                <p class="bio-tag">sobre mí</p>
+                <h2 class="bio-name">Sandra Sánchez Atienza</h2>
+                <div class="bio-text">
+                    <p>Fotógrafa con una curiosidad incansable.</p>
+                    <p>Si hay algo que me apasiona, son las personas y los colores. Ahí está la vida.</p>
+                    <p>Es por eso que celebro lo ordinario como si fuera extraordinario, porque lo es.</p>
+                    <p>Disponible en cualquier lugar.</p>
+                </div>
+            </div>
+            <div class="bio-photo-space" onclick="openImg('./img/bio.jpg')"></div>
+        </div>
+    </section>
+    <section id="empresas">
+        <p class="empresas-tag">Ellos ya confían</p>
+        <div class="track" id="track">
+            <img src="./img/logos/arthink.png">
+            <img src="./img/logos/community-council.png">
+            <img src="./img/logos/decelera.png">
+            <img src="./img/logos/el-confidencial.png">
+            <img src="./img/logos/el-español.png">
+            <img src="./img/logos/forbes.png">
+            <img src="./img/logos/galeria.png">
+            <img src="./img/logos/iki.png">
+            <img src="./img/logos/macc.png">
+            <img src="./img/logos/memorable.png">
+            <img src="./img/logos/menorca-diario.png">
+            <img src="./img/logos/metrica.png">
+            <img src="./img/logos/raices.png">
+        </div>
+    </section>
+    <section id="contacto">
+        <div class="contact-inner">
+            <div class="contact-left">
+                <div class="contact-info">
+                    <div class="contact-info-row">
+                        <span class="contact-info-label">E-mail</span>
+                        <a class="contact-info-value">sandrasanati@gmail.com</a>
+                    </div>
+                    <div class="contact-info-row">
+                        <span class="contact-info-label">Redes sociales</span>
+                        <a class="contact-info-value" href="https://www.instagram.com/sandraschezz/" target="_blank" rel="noopener">@sandraschezz</a>
+                    </div>
+                </div>
+                <h2 class="contact-title">Hablemos</h2>
+            </div>
+            <div class="contact-form-card">
+                <form 
+                    id="contact-form" 
+                    method="POST" 
+                    data-email="sandrasanati@gmail.com"
+                    action="https://script.google.com/macros/s/AKfycbyntLaim-zWcV8OjCtmK93xHyKbrSd0wsTsCZ9Knew9wzSeub_aiiknbdFxporYfL0U/exec">
+                    <div class="contact-form-card-label">Nombre y apellidos</div>
+                    <input type="text" id="NOMBRE" name="NOMBRE" placeholder="Ej. Esther Sánchez" required>
+                    <div class="contact-form-card-label">Email</div>
+                    <input type="text" id="EMAIL" name="EMAIL" placeholder="Ej. nombre@gmail.com" required>
+                    <div class="contact-form-card-label">Deja un mensaje</div>
+                    <textarea id="MENSAJE" name="MENSAJE" rows="3"></textarea>
+                    <button type="submit" class="contact-submit">Contactar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <section id="footer">
+        <div class="footer-note"><span style="opacity: .35;">Nu</span>n<span style="opacity: .35;">ca d</span>e<span style="opacity: .35;">jaré </span>d<span style="opacity: .35;">e </span>c<span style="opacity: .35;">ele</span>b<span style="opacity: .35;">r</span>a<span style="opacity: .35;">rl</span>o</div>
+        <div class="footer-copyright">Photographies © 2026 by Sandra Sánchez Atienza is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a><img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"><img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;"></div>
+    </section>
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <img 
+                alt="Cerrar"
+                src="./img/close.svg"
+                style="width: 50px;"/>
+        </button>
+        <div class="lightbox-left">
+            <img 
+                alt="Izquierda"
+                src="img/left.svg"
+                style="width: 50px;"
+                onclick="changeImg(true)"/>
+        </div>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" style="display: none;">
+        <div class="lightbox-right">
+            <img 
+                alt="Derecha"
+                src="img/right.svg"
+                style="width: 50px;"
+                onclick="changeImg(false)"/>
+        </div>
+    </div>
+    <div id="blanconegro-overlay">
+        <div class="photo-grid" id="grid-blanconegro"></div>
+        <div class="gallery-pagination" id="pag-blanconegro"></div>
+    </div>
+    <script data-cfasync="false" src="js/form-submission-handler.js"></script>
+    <script>
+        // HOME
+        const glyphs = {
+            N: (s)=>`<span width="${s}" height="${s}">N</span>`,
+            U: (s)=>`<span width="${s}" height="${s}">U</span>`,
+            C: (s)=>`<span width="${s}" height="${s}">C</span>`,
+            A: (s)=>`<span width="${s}" height="${s}">A</span>`,
+            D: (s)=>`<span width="${s}" height="${s}">D</span>`,
+            E: (s)=>`<span width="${s}" height="${s}">E</span>`,
+            É: (s)=>`<span width="${s}" height="${s}">É</span>`,
+            J: (s)=>`<span width="${s}" height="${s}">J</span>`,
+            R: (s)=>`<span width="${s}" height="${s}">R</span>`,
+            B: (s)=>`<span width="${s}" height="${s}">B</span>`,
+            L: (s)=>`<span width="${s}" height="${s}">L</span>`,
+            O: (s)=>`<span width="${s}" height="${s}">O</span>`
+        };
+        const row1Def = [
+            {ch: 'N', type: 'regular'},
+            {ch: 'U', type: 'regular'},
+            {ch: 'N', type: 'verde', link: 'galeria-verde'},
+            {ch: 'C', type: 'regular'},
+            {ch: 'A', type: 'regular'},
+            {ch: ' '},
+            {ch: 'D', type: 'regular'},
+            {ch: 'E', type: 'azul', link: 'galeria-azul'},
+            {ch: 'J', type: 'regular'},
+            {ch: 'A', type: 'regular'},
+            {ch: 'R', type: 'rojonaranja', link: 'galeria-rojonaranja'},
+            {ch: 'É', type: 'regular'},
+            {ch: ' '},
+            {ch: 'D', type: 'gris', link: 'galeria-gris'},
+            {ch: 'E', type: 'regular'}
+        ];
+        const row2Def = [
+            {ch: 'C', type: 'rosa', link: 'galeria-rosa'},
+            {ch: 'E', type: 'regular'},
+            {ch: 'L', type: 'regular'},
+            {ch: 'E', type: 'regular'},
+            {ch: 'B', type: 'blanconegro'},
+            {ch: 'R', type: 'regular'},
+            {ch: 'A', type: 'amarillo', link: 'galeria-amarillo'},
+            {ch: 'R', type: 'regular'},
+            {ch: 'L', type: 'regular'},
+            {ch: 'O', type: 'multicolor', link: 'galeria-multicolor'}
+        ];
+
+        function getScale() {
+            const vw = window.innerWidth;
+            if (vw < 400) return 0.3; 
+            if (vw < 640) return 0.36;
+            if (vw < 900) return 0.44; 
+            if (vw < 1200) return 0.52;
+            return 0.58;
+        }
+        function buildTitles() {
+            const scale = getScale();
+            function render(cid, defs) {
+                const c = document.getElementById(cid); 
+                c.innerHTML = '';
+                defs.forEach(item => {
+                    if (item.ch === ' ') {
+                        const sp = document.createElement('span');
+                        sp.className = 'letter-space';
+                        c.appendChild(sp);
+                        return;
+                    }
+                    const wrap = document.createElement('span');
+                    wrap.className = `letter letter-${item.type}`;
+                    wrap.innerHTML = (glyphs[item.ch] || glyphs['A']) (60 * scale);
+                    wrap.addEventListener('mouseenter', () => {
+                        wrap.style.transition = 'transform .52s cubic-bezier(.34, 1.56, .64, 1)';
+                        wrap.style.transform = 'rotateY(180deg)';
+                    });
+                    wrap.addEventListener('mouseleave', () => {
+                        wrap.style.transition = 'transform .52s cubic-bezier(.34, 1.56, .64, 1)';
+                        wrap.style.transform = 'rotateY(0deg)';
+                    });
+                    if (item.link) {
+                        wrap.addEventListener('click', () => {
+                            document.getElementById(item.link).scrollIntoView({behavior: 'smooth'});
+                        });
+                    }
+                    if (item.type === 'blanconegro') {
+                        wrap.addEventListener('mouseenter', () => {
+                            document.getElementById('home').classList.add('blanconegro-hover');
+                            document.querySelector('nav').classList.add('blanconegro-hover');
+                        });
+                        wrap.addEventListener('mouseleave', () => {
+                            if (!document.getElementById('blanconegro-overlay').classList.contains('active')) {
+                                document.getElementById('home').classList.remove('blanconegro-hover');
+                                document.querySelector('nav').classList.remove('bblanconegrow-hover');
+                            }
+                        });
+                        wrap.addEventListener('click', openBW);
+                    }
+                    c.appendChild(wrap);
+                });
+            }
+            render('row1', row1Def);
+            render('row2', row2Def);
+        }
+        window.addEventListener('resize', buildTitles);
+        buildTitles();
+
+        // COLOR KEY → letter color change
+        const colorMap = {azul: '#5BBFBF', amarillo: '#E8C85A', rosa: '#E8A4B8', verde: '#B8CA6D', rojonaranja: '#E6A774', blanconegro:'#1C1C1A', multicolor: '#7B69B1', gris: '#545454'};
+        document.querySelectorAll('.color-key-item[data-gallery]').forEach(item => {
+            const gallery = item.getAttribute('data-gallery');
+            const col = colorMap[gallery];
+            if (gallery === 'blanconegro') {
+                item.addEventListener('mouseenter', () => {
+                    document.getElementById('home').classList.add('blanconegro');
+                    document.querySelector('nav').classList.add('blanconegro-hover');
+                });
+                item.addEventListener('mouseleave', () => {
+                    document.getElementById('home').classList.remove('blanconegro-hover');
+                    document.querySelector('nav').classList.remove('blanconegro-hover');
+                });
+                return;
+            }
+            item.addEventListener('mouseenter', () => {
+                // Change all letter SVG strokes to this color temporarily
+                document.querySelectorAll('.letter-regular').forEach(p=>{
+                    p.style.color = col;
+                    p.style.opacity = '0.7';
+                });
+            });
+            item.addEventListener('mouseleave', () => {
+                document.querySelectorAll('.letter-regular').forEach(p=>{
+                    p.style.color = '';
+                    p.style.opacity = '';
+                });
+            });
+        });
+
+        // OPEN / CLOSE BW
+        function openBW() {
+            document.body.classList.add('blanconegro');
+            document.getElementById('blanconegro-overlay').classList.add('active');
+            document.getElementById('closeBw').classList.add('visible');
+            buildGrid('grid-blanconegro', countPhotos('blanconegro'), 'blanconegro', 0);
+        }
+        function closeBW() {
+            if (document.getElementById('blanconegro-overlay').classList.contains('active')) {
+                document.getElementById('home').classList.remove('blanconegro-hover');
+                document.querySelector('nav').classList.remove('blanconegro-hover');
+                document.getElementById('closeBw').classList.remove('visible');
+                document.getElementById('blanconegro-overlay').classList.remove('active');
+            }
+            document.body.classList.remove('blanconegro');
+        }
+
+        // ── PROGRESSIVE GALLERY REVEAL ───────────────────────────────────────────────
+        function revealItems(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const siblings = Array.from(el.parentElement.children);
+                const idx = siblings.indexOf(el);
+                el.style.animationDelay = (idx * 500) + 'ms';
+                el.classList.add('revealed');
+                observer.unobserve(el);
+            });
+        }
+        const galleryObserver = new IntersectionObserver(revealItems, {threshold: 0.08, rootMargin: '0px 0px -40px 0px'});
+        setTimeout(() => {
+            document.querySelectorAll('.palette-swatch-azul').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-amarillo').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-rosa').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-rojonaranja').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-verde').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-gris').forEach(el => galleryObserver.observe(el));
+            document.querySelectorAll('.palette-swatch-multicolor').forEach(el => galleryObserver.observe(el));
+        }, 200);
+        
+        const photos = {
+            'rosa_0': 'img/rosa/01.jpg',
+            'rosa_1': 'img/rosa/02.jpg',
+            'rosa_2': 'img/rosa/03.jpg',
+            'rosa_3': 'img/rosa/04.jpg',
+            'rosa_4': 'img/rosa/05.jpg',
+            'rosa_5': 'img/rosa/06.jpg',
+            'rosa_6': 'img/rosa/07.jpg',
+            'rosa_7': 'img/rosa/08.jpg',
+            'rosa_8': 'img/rosa/09.jpg',
+            'rosa_9': 'img/rosa/10.jpg',
+            'rosa_10': 'img/rosa/11.jpg',
+            'rosa_11': 'img/rosa/12.jpg',
+            'rosa_12': 'img/rosa/13.jpg',
+            'rosa_13': 'img/rosa/14.jpg',
+            'rosa_14': 'img/rosa/15.jpg',
+            'rosa_15': 'img/rosa/16.jpg',
+            'rosa_16': 'img/rosa/17.jpg',
+            'rosa_17': 'img/rosa/18.jpg',
+            'rosa_18': 'img/rosa/19.jpg',
+            'rosa_19': 'img/rosa/20.jpg',
+            'rosa_20': 'img/rosa/21.jpg',
+            'rosa_21': 'img/rosa/22.jpg',
+            'rosa_22': 'img/rosa/23.jpg',
+            'rosa_23': 'img/rosa/24.jpg',
+            'azul_0': 'img/azul/01.jpeg',
+            'azul_1': 'img/azul/02.jpg',
+            'azul_2': 'img/azul/03.jpg',
+            'azul_3': 'img/azul/04.jpg',
+            'azul_4': 'img/azul/05.jpg',
+            'azul_5': 'img/azul/06.jpg',
+            'azul_6': 'img/azul/07.jpg',
+            'azul_7': 'img/azul/08.jpg',
+            'azul_8': 'img/azul/09.jpg',
+            'azul_9': 'img/azul/10.jpg',
+            'azul_10': 'img/azul/11.jpg',
+            'azul_11': 'img/azul/12.jpg',
+            'azul_12': 'img/azul/13.jpg',
+            'azul_13': 'img/azul/14.jpg',
+            'azul_14': 'img/azul/15.jpg',
+            'azul_15': 'img/azul/16.jpg',
+            'azul_16': 'img/azul/17.jpg',
+            'azul_17': 'img/azul/18.jpg',
+            'azul_18': 'img/azul/19.jpg',
+            'azul_19': 'img/azul/20.jpg',
+            'azul_20': 'img/azul/21.jpg',
+            'azul_21': 'img/azul/22.jpg',
+            'azul_22': 'img/azul/23.jpg',
+            'azul_23': 'img/azul/24.jpg',
+            'azul_24': 'img/azul/25.jpg',
+            'azul_25': 'img/azul/26.jpg',
+            'azul_26': 'img/azul/27.jpg',
+            'azul_27': 'img/azul/28.jpg',
+            'azul_28': 'img/azul/29.jpg',
+            'azul_29': 'img/azul/30.jpg',
+            'azul_30': 'img/azul/31.jpg',
+            'azul_31': 'img/azul/32.jpg',
+            'azul_32': 'img/azul/33.jpg',
+            'azul_33': 'img/azul/34.jpg',
+            'azul_34': 'img/azul/35.jpg',
+            'azul_35': 'img/azul/36.jpg',
+            'azul_36': 'img/azul/37.jpg',
+            'azul_37': 'img/azul/38.jpg',
+            'azul_38': 'img/azul/39.jpg',
+            'azul_39': 'img/azul/40.jpg',
+            'azul_40': 'img/azul/41.jpg',
+            'azul_41': 'img/azul/42.jpg',
+            'azul_42': 'img/azul/43.jpg',
+            'azul_43': 'img/azul/44.jpg',
+            'azul_44': 'img/azul/45.jpeg',
+            'azul_45': 'img/azul/46.jpeg',
+            'azul_46': 'img/azul/47.jpeg',
+            'azul_47': 'img/azul/48.jpeg',
+            'azul_48': 'img/azul/49.jpeg',
+            'azul_49': 'img/azul/50.jpeg',
+            'azul_50': 'img/azul/51.jpeg',
+            'azul_51': 'img/azul/52.jpeg',
+            'azul_52': 'img/azul/53.jpeg',
+            'azul_53': 'img/azul/54.jpeg',
+            'azul_54': 'img/azul/55.jpeg',
+            'azul_55': 'img/azul/56.jpeg',
+            'azul_56': 'img/azul/57.jpeg',
+            'azul_57': 'img/azul/58.jpeg',
+            'azul_58': 'img/azul/59.jpeg',
+            'amarillo_0': 'img/amarillo/01.jpg',
+            'amarillo_1': 'img/amarillo/02.jpg',
+            'amarillo_2': 'img/amarillo/03.jpg',
+            'amarillo_3': 'img/amarillo/04.jpg',
+            'amarillo_4': 'img/amarillo/05.jpg',
+            'amarillo_5': 'img/amarillo/06.jpg',
+            'amarillo_6': 'img/amarillo/07.jpg',
+            'amarillo_7': 'img/amarillo/08.jpg',
+            'amarillo_8': 'img/amarillo/09.jpg',
+            'amarillo_9': 'img/amarillo/10.jpg',
+            'amarillo_10': 'img/amarillo/11.jpg',
+            'amarillo_11': 'img/amarillo/12.jpg',
+            'amarillo_12': 'img/amarillo/13.jpg',
+            'amarillo_13': 'img/amarillo/14.jpg',
+            'amarillo_14': 'img/amarillo/15.jpg',
+            'amarillo_15': 'img/amarillo/16.jpeg',
+            'amarillo_16': 'img/amarillo/17.jpg',
+            'amarillo_17': 'img/amarillo/18.jpg',
+            'amarillo_18': 'img/amarillo/19.jpg',
+            'amarillo_19': 'img/amarillo/20.jpg',
+            'amarillo_20': 'img/amarillo/21.jpeg',
+            'amarillo_21': 'img/amarillo/22.jpg',
+            'amarillo_22': 'img/amarillo/23.jpg',
+            'amarillo_23': 'img/amarillo/24.jpg',
+            'amarillo_24': 'img/amarillo/25.jpg',
+            'amarillo_25': 'img/amarillo/26.jpg',
+            'amarillo_26': 'img/amarillo/27.jpg',
+            'amarillo_27': 'img/amarillo/28.jpg',
+            'amarillo_28': 'img/amarillo/29.jpg',
+            'amarillo_29': 'img/amarillo/30.jpg',
+            'amarillo_30': 'img/amarillo/31.jpg',
+            'amarillo_31': 'img/amarillo/32.jpg',
+            'amarillo_32': 'img/amarillo/33.jpg',
+            'amarillo_33': 'img/amarillo/34.jpg',
+            'amarillo_34': 'img/amarillo/35.jpg',
+            'verde_0': 'img/verde/01.jpg',
+            'verde_1': 'img/verde/02.jpg',
+            'verde_2': 'img/verde/03.jpg',
+            'verde_3': 'img/verde/04.jpg',
+            'verde_4': 'img/verde/05.jpg',
+            'verde_5': 'img/verde/06.jpg',
+            'verde_6': 'img/verde/07.jpg',
+            'verde_7': 'img/verde/08.jpg',
+            'verde_8': 'img/verde/09.jpg',
+            'verde_9': 'img/verde/10.jpg',
+            'verde_10': 'img/verde/11.jpg',
+            'verde_11': 'img/verde/12.jpg',
+            'verde_12': 'img/verde/13.jpg',
+            'verde_13': 'img/verde/14.jpg',
+            'verde_14': 'img/verde/15.jpg',
+            'verde_15': 'img/verde/16.jpg',
+            'verde_16': 'img/verde/17.jpg',
+            'verde_17': 'img/verde/18.jpg',
+            'verde_18': 'img/verde/19.jpg',
+            'verde_19': 'img/verde/20.jpeg',
+            'verde_20': 'img/verde/21.jpg',
+            'verde_21': 'img/verde/22.jpg',
+            'verde_22': 'img/verde/23.jpg',
+            'verde_23': 'img/verde/24.jpg',
+            'verde_24': 'img/verde/25.jpg',
+            'verde_25': 'img/verde/26.jpg',
+            'verde_26': 'img/verde/27.jpg',
+            'verde_27': 'img/verde/28.jpg',
+            'verde_28': 'img/verde/29.jpg',
+            'verde_29': 'img/verde/30.jpg',
+            'verde_30': 'img/verde/31.jpg',
+            'verde_31': 'img/verde/32.jpg',
+            'verde_32': 'img/verde/33.jpg',
+            'verde_33': 'img/verde/34.jpg',
+            'verde_34': 'img/verde/35.jpg',
+            'verde_35': 'img/verde/36.jpg',
+            'verde_36': 'img/verde/37.jpg',
+            'verde_37': 'img/verde/38.jpg',
+            'verde_38': 'img/verde/39.jpg',
+            'verde_39': 'img/verde/40.jpg',
+            'verde_40': 'img/verde/41.jpg',
+            'verde_41': 'img/verde/42.jpg',
+            'verde_42': 'img/verde/43.jpg',
+            'verde_43': 'img/verde/44.jpg',
+            'verde_44': 'img/verde/45.jpg',
+            'verde_45': 'img/verde/46.jpg',
+            'verde_46': 'img/verde/47.jpg',
+            'rojonaranja_0': 'img/rojonaranja/01.jpg',
+            'rojonaranja_1': 'img/rojonaranja/02.jpg',
+            'rojonaranja_2': 'img/rojonaranja/03.jpg',
+            'rojonaranja_3': 'img/rojonaranja/04.jpg',
+            'rojonaranja_4': 'img/rojonaranja/05.jpg',
+            'rojonaranja_5': 'img/rojonaranja/06.jpg',
+            'rojonaranja_6': 'img/rojonaranja/07.jpg',
+            'rojonaranja_7': 'img/rojonaranja/08.jpg',
+            'rojonaranja_8': 'img/rojonaranja/09.jpg',
+            'rojonaranja_9': 'img/rojonaranja/10.jpg',
+            'rojonaranja_10': 'img/rojonaranja/11.jpg',
+            'rojonaranja_11': 'img/rojonaranja/12.jpg',
+            'rojonaranja_12': 'img/rojonaranja/13.jpg',
+            'rojonaranja_13': 'img/rojonaranja/14.jpg',
+            'rojonaranja_14': 'img/rojonaranja/15.jpg',
+            'rojonaranja_15': 'img/rojonaranja/16.jpg',
+            'rojonaranja_16': 'img/rojonaranja/17.jpg',
+            'rojonaranja_17': 'img/rojonaranja/18.jpg',
+            'rojonaranja_18': 'img/rojonaranja/19.jpeg',
+            'rojonaranja_19': 'img/rojonaranja/20.jpg',
+            'gris_0': 'img/gris/01.jpg',
+            'gris_1': 'img/gris/02.jpg',
+            'gris_2': 'img/gris/03.jpg',
+            'gris_3': 'img/gris/04.jpg',
+            'gris_4': 'img/gris/05.jpg',
+            'gris_5': 'img/gris/06.jpg',
+            'gris_6': 'img/gris/07.jpg',
+            'gris_7': 'img/gris/08.jpg',
+            'gris_8': 'img/gris/09.jpg',
+            'multicolor_0': 'img/multicolor/01.jpg',
+            'multicolor_1': 'img/multicolor/02.jpg',
+            'multicolor_2': 'img/multicolor/03.jpg',
+            'multicolor_3': 'img/multicolor/04.jpg',
+            'multicolor_4': 'img/multicolor/05.jpg',
+            'multicolor_5': 'img/multicolor/06.jpg',
+            'multicolor_6': 'img/multicolor/07.jpg',
+            'multicolor_7': 'img/multicolor/08.jpg',
+            'multicolor_8': 'img/multicolor/09.jpg',
+            'multicolor_9': 'img/multicolor/10.jpg',
+            'multicolor_10': 'img/multicolor/11.jpg',
+            'multicolor_11': 'img/multicolor/12.jpg',
+            'multicolor_12': 'img/multicolor/13.jpg',
+            'multicolor_13': 'img/multicolor/14.jpg',
+            'multicolor_14': 'img/multicolor/15.jpg',
+            'multicolor_15': 'img/multicolor/16.jpg',
+            'multicolor_16': 'img/multicolor/17.jpg',
+            'multicolor_17': 'img/multicolor/18.jpeg',
+            'multicolor_18': 'img/multicolor/19.jpeg',
+            'multicolor_19': 'img/multicolor/20.jpeg',
+            'multicolor_20': 'img/multicolor/21.jpeg',
+            'multicolor_21': 'img/multicolor/22.jpg',
+            'multicolor_22': 'img/multicolor/23.jpeg',
+            'blanconegro_0': 'img/blanconegro/001.JPG',
+            'blanconegro_1': 'img/blanconegro/002.jpg',
+            'blanconegro_2': 'img/blanconegro/003.jpg',
+            'blanconegro_3': 'img/blanconegro/004.jpg',
+            'blanconegro_4': 'img/blanconegro/005.jpg',
+            'blanconegro_5': 'img/blanconegro/006.jpg',
+            'blanconegro_6': 'img/blanconegro/007.JPG',
+            'blanconegro_7': 'img/blanconegro/008.JPG',
+            'blanconegro_8': 'img/blanconegro/009.jpg',
+            'blanconegro_9': 'img/blanconegro/010.jpg',
+            'blanconegro_10': 'img/blanconegro/011.jpg',
+            'blanconegro_11': 'img/blanconegro/012.JPG',
+            'blanconegro_12': 'img/blanconegro/013.JPG',
+            'blanconegro_13': 'img/blanconegro/014.jpg',
+            'blanconegro_14': 'img/blanconegro/015.JPG',
+            'blanconegro_15': 'img/blanconegro/016.JPG',
+            'blanconegro_16': 'img/blanconegro/017.JPG',
+            'blanconegro_17': 'img/blanconegro/018.JPG',
+            'blanconegro_18': 'img/blanconegro/019.JPG',
+            'blanconegro_19': 'img/blanconegro/020.JPG',
+			'blanconegro_20': 'img/blanconegro/021.JPG',
+            'blanconegro_21': 'img/blanconegro/022.JPG',
+            'blanconegro_22': 'img/blanconegro/023.jpg',
+            'blanconegro_23': 'img/blanconegro/024.jpg',
+            'blanconegro_24': 'img/blanconegro/025.jpg',
+            'blanconegro_25': 'img/blanconegro/026.jpg',
+            'blanconegro_26': 'img/blanconegro/027.jpg',
+            'blanconegro_27': 'img/blanconegro/028.jpg',
+            'blanconegro_28': 'img/blanconegro/029.jpg',
+            'blanconegro_29': 'img/blanconegro/030.jpg',
+			'blanconegro_30': 'img/blanconegro/031.jpg',
+            'blanconegro_31': 'img/blanconegro/032.jpg',
+            'blanconegro_32': 'img/blanconegro/033.jpg',
+            'blanconegro_33': 'img/blanconegro/034.jpg',
+            'blanconegro_34': 'img/blanconegro/035.jpg',
+            'blanconegro_35': 'img/blanconegro/036.JPG',
+            'blanconegro_36': 'img/blanconegro/037.jpg',
+            'blanconegro_37': 'img/blanconegro/038.jpg',
+            'blanconegro_38': 'img/blanconegro/039.jpg',
+            'blanconegro_39': 'img/blanconegro/040.jpg',
+			'blanconegro_40': 'img/blanconegro/041.jpg',
+            'blanconegro_41': 'img/blanconegro/042.jpg',
+            'blanconegro_42': 'img/blanconegro/043.jpg',
+            'blanconegro_43': 'img/blanconegro/044.jpg',
+            'blanconegro_44': 'img/blanconegro/045.jpg',
+            'blanconegro_45': 'img/blanconegro/046.jpg',
+            'blanconegro_46': 'img/blanconegro/047.jpg',
+            'blanconegro_47': 'img/blanconegro/048.jpg',
+            'blanconegro_48': 'img/blanconegro/049.jpg',
+            'blanconegro_49': 'img/blanconegro/050.jpg',
+			'blanconegro_50': 'img/blanconegro/051.jpg',
+            'blanconegro_51': 'img/blanconegro/052.jpg',
+            'blanconegro_52': 'img/blanconegro/053.jpg',
+            'blanconegro_53': 'img/blanconegro/054.jpg',
+            'blanconegro_54': 'img/blanconegro/055.jpg',
+            'blanconegro_55': 'img/blanconegro/056.jpg',
+            'blanconegro_56': 'img/blanconegro/057.jpg',
+            'blanconegro_57': 'img/blanconegro/058.JPG',
+            'blanconegro_58': 'img/blanconegro/059.JPG',
+            'blanconegro_59': 'img/blanconegro/060.JPG',
+			'blanconegro_60': 'img/blanconegro/061.JPG',
+            'blanconegro_61': 'img/blanconegro/062.JPG',
+            'blanconegro_62': 'img/blanconegro/063.jpg',
+            'blanconegro_63': 'img/blanconegro/064.jpg',
+            'blanconegro_64': 'img/blanconegro/065.jpg',
+            'blanconegro_65': 'img/blanconegro/066.JPG',
+            'blanconegro_66': 'img/blanconegro/067.JPG',
+            'blanconegro_67': 'img/blanconegro/068.JPG',
+            'blanconegro_68': 'img/blanconegro/069.JPG',
+            'blanconegro_69': 'img/blanconegro/070.JPG',
+			'blanconegro_70': 'img/blanconegro/071.JPG',
+            'blanconegro_71': 'img/blanconegro/072.jpg',
+            'blanconegro_72': 'img/blanconegro/073.JPG',
+            'blanconegro_73': 'img/blanconegro/074.JPG',
+            'blanconegro_74': 'img/blanconegro/075.JPG',
+            'blanconegro_75': 'img/blanconegro/076.JPG',
+            'blanconegro_76': 'img/blanconegro/077.JPG',
+            'blanconegro_77': 'img/blanconegro/078.JPG',
+            'blanconegro_78': 'img/blanconegro/079.JPG',
+            'blanconegro_79': 'img/blanconegro/080.JPG',
+			'blanconegro_80': 'img/blanconegro/081.JPG',
+            'blanconegro_81': 'img/blanconegro/082.JPG',
+            'blanconegro_82': 'img/blanconegro/083.jpg',
+            'blanconegro_83': 'img/blanconegro/084.JPG',
+            'blanconegro_84': 'img/blanconegro/085.jpg',
+            'blanconegro_85': 'img/blanconegro/086.jpg',
+            'blanconegro_86': 'img/blanconegro/087.JPG',
+            'blanconegro_87': 'img/blanconegro/088.JPG',
+            'blanconegro_88': 'img/blanconegro/089.jpg',
+            'blanconegro_89': 'img/blanconegro/090.jpg',
+			'blanconegro_90': 'img/blanconegro/091.jpg',
+            'blanconegro_91': 'img/blanconegro/092.jpg',
+            'blanconegro_92': 'img/blanconegro/093.jpg',
+            'blanconegro_93': 'img/blanconegro/094.jpg',
+            'blanconegro_94': 'img/blanconegro/095.jpg',
+            'blanconegro_95': 'img/blanconegro/096.JPG',
+            'blanconegro_96': 'img/blanconegro/097.JPG',
+            'blanconegro_97': 'img/blanconegro/098.jpg',
+            'blanconegro_98': 'img/blanconegro/099.jpg',
+            'blanconegro_99': 'img/blanconegro/100.jpg',
+			'blanconegro_100': 'img/blanconegro/101.jpg',
+            'blanconegro_101': 'img/blanconegro/102.jpg',
+            'blanconegro_102': 'img/blanconegro/103.jpg',
+            'blanconegro_103': 'img/blanconegro/104.jpg',
+            'blanconegro_104': 'img/blanconegro/105.JPG',
+        };
+        const page_size = 5;
+        const page_size_bw = 10;
+        const galleryPage = {rosa: 0, azul: 0, amarillo: 0, verde: 0, rojonaranja: 0, gris: 0, multicolor: 0, blanconegro: 0};
+        const pantone_colors = [
+            {
+                'rosa': [
+                    ['#F3C4CA', '#DEAFBD', '#FD9FA3', '#E6A3E1', '#EF2C83'],
+                    ['#EFD0DA', '#F2B8CB', '#E7B8B1', '#F990B4', '#CE89C6'],
+                    ['#E8C2CE', '#BAA2AB', '#DEA19C', '#FDB19B', '#AE6161'],
+                    ['#D4ACB2', '#DA9790', '#F892AB', '#F06981', '#AE887B'],
+                    ['#DDBDC7', '#CC8B85', '#E66855', '#B19BCE', '#E73697']
+                ],
+                'azul': [
+                    ['#DCEBEB', '#CCDEF6', '#B2CFF0', '#91C0F4', '#589ECB'],
+                    ['#BFDCED', '#78AECD', '#4094AF', '#0A80A9', '#045884'],
+                    ['#A2B0C1', '#86A5C3', '#0CA3C7', '#6DAEB3', '#26919C'],
+                    ['#BFC3C2', '#8AB0CD', '#7CAEC3', '#6C8897', '#429DA7'],
+                    ['#ADE9FE', '#B5CACA', '#86A3B6', '#7095C5', '#889B9D'],
+                    ['#CDDFF2', '#B1BFE2', '#9DBFD3', '#B4D1D6', '#5E7485'],
+                    ['#CCE3F9', '#9FA9C5', '#87CDF0', '#95AAB1', '#5068CB'],
+                    ['#BBDCFE', '#A5C1E4', '#88C2F1', '#82A3C3', '#6385A8'],
+                    ['#C5D2E2', '#9DC1D2', '#7B98A0', '#408ABF', '#0ED1EA'],
+                    ['#DCEAFE', '#97BAEB', '#86BEE4', '#69ADF2', '#7499B8'],
+                    ['#A0C8E8', '#0A99F8', '#079EB3', '#1E7AA8', '#0675C3'],
+                    ['#A7DAFA', '#85D2FA', '#96C6FB', '#2F81ED', '#2E5B8D']
+                ],
+                'amarillo': [
+                    ['#F7E289', '#FCCF72', '#F3BD36', '#E5C39C', '#CEAC7A'],
+                    ['#D1B182', '#EDA367', '#FECC31', '#D0A101', '#CE8D12'],
+                    ['#FBF0A4', '#EEE17B', '#EACA9A', '#DBB98D', '#F7B217'],
+                    ['#F4ECC1', '#D7B19E', '#FCBC12', '#E2C908', '#FEC448'],
+                    ['#F2DFC0', '#F5D8A5', '#E3BE9F', '#D3D37D', '#DBBC6A'],
+                    ['#FDEBA7', '#FDB96D', '#CEA263', '#C8A141', '#FEE011'],
+                    ['#FFFEBB', '#EEE4D1', '#E2D8BE', '#E2CFAF', '#BEB47A']
+                ],
+                'verde': [
+                    ['#B8CA6D', '#A3C26E', '#9BC644', '#9DB242', '#6A8A2C'],
+                    ['#D1CC96', '#78B818', '#4D845D', '#4E651C', '#4E651C'],
+                    ['#A7BE92', '#88AA66', '#9DBF31', '#2E8019', '#214821'],
+                    ['#A5B297', '#BECD56', '#6A752D', '#36794E', '#244B08'],
+                    ['#E3E871', '#99995A', '#7F9D43', '#529704', '#2C4F2B'],
+                    ['#DCD7A1', '#C1BC71', '#7B8D2A', '#44693E', '#4F531A'],
+                    ['#C2CB65', '#ACBA6B', '#8CA44A', '#697C44', '#414B29'],
+                    ['#B5C85F', '#9BB53C', '#6C8E38', '#617412', '#2B511C'],
+                    ['#A4A852', '#ABA51D', '#79640A', '#1D4D04', '#363F1E'],
+                    ['#BEE015', '#768863', '#5F6F44', '#588A1B', '#2F540C']
+                ],
+                'rojonaranja': [
+                    ['#E6A774', '#F39A3A', '#A65619', '#74322D', '#4F1105'],
+                    ['#C5917B', '#E37E31', '#C95B1C', '#DF494D', '#753432'],
+                    ['#AA6623', '#CE4E05', '#C91C0A', '#FF2303', '#661C03'],
+                    ['#AC8567', '#C67234', '#A82648', '#C20504', '#482024']
+                ],
+                'gris': [
+                    ['#FFF', '#C8CBC5', '#ADADAB', '#929594', '#000'],
+                    ['#C5C5C3', '#B4B5BA', '#8D8D91', '#CDCDCD', '#000']
+                ],
+                'multicolor': [
+                    ['#DA820D', '#E53C66', '#8AA9D8', '#FBBF1E', '#A9C327'],
+                    ['#A9CEF4', '#D0A972', '#FE2E7A', '#A62411', '#516073'],
+                    ['#161116', '#66A9EC', '#BE080A', '#9374BE', '#90A854'],
+                    ['#C38990', '#F5D70C', '#92CEC7', '#8BA297', '#DB2D65'],
+                    ['#F1AABE', '#BCCB75', '#428DCC', '#2F5E6E', '#374F1E']
+                ]
+            }
+        ];
+
+        function countPhotos(gallery) {
+            return Object.keys(photos).filter(k => k.includes(gallery)).length;
+        }
+        function buildGrid(id, total, gallery, page) {
+            const c = document.getElementById(id);
+            c.innerHTML = '';
+            const pg = gallery === 'blanconegro' ? page_size_bw : page_size;
+            const start = page * pg;
+            const end = Math.min(start + pg, total);
+            for (let i = start; i < end; i++) {
+                const localIdv = i - start;
+                const d = document.createElement('div');
+                const tall = false;//(i === 0 || i === 2 || i === 3 || i === 4 || i === 5 || i === 15 || i === 23);
+                d.className = 'photo-placeholder';
+                const inner = document.createElement('div');
+                inner.className = 'photo-inner' + (tall ? ' tall': '');
+                const img = document.createElement('img');
+                img.src = photos[gallery+'_'+i] || photos[gallery+'_0'];
+                img.alt = 'fotografía';
+                img.loading = 'lazy';
+                inner.appendChild(img);
+                d.appendChild(inner);
+                d.addEventListener('click', () => openImg(img.src));
+                c.appendChild(d);
+            }
+            document.querySelectorAll('#' + id + ' .photo-placeholder').forEach(el => galleryObserver.observe(el));
+            renderPantoneColors(gallery, page);
+            renderPagination(gallery, total, page);
+        }
+        function renderPantoneColors(gallery, page) {
+            for (i = 1; i < 6; i++) {
+                const paletteSwatch = document.getElementById('palette-swatch-' + gallery + '-' + i);
+                if (paletteSwatch) {
+                    paletteSwatch.style.background = pantone_colors.find(obj => gallery in obj)[gallery][page][i-1];
+                }
+            }
+        }
+        function renderPagination(gallery, total, page) {
+            document.querySelectorAll('.palette-swatch-' + gallery).forEach(el => el.classList.remove('revealed'));
+            document.querySelectorAll('.palette-swatch-' + gallery).forEach(el => galleryObserver.observe(el));
+            
+            const pg = gallery === 'blanconegro' ? page_size_bw : page_size;
+            const pageCount = Math.ceil(total / pg);
+            const pagEl = document.getElementById('pag-' + gallery);
+            pagEl.innerHTML = '';
+            if (pageCount <= 1) return;
+
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'pagination-btn';
+            prevBtn.innerHTML = '<span class="pagination-arrow">&#8592;</span>';
+            prevBtn.setAttribute('aria-label', 'Grupo anterior');
+            prevBtn.disabled = (page === 0);
+            prevBtn.addEventListener('click', () => goToPage(gallery, page - 1, total));
+            pagEl.appendChild(prevBtn);
+
+            const dots = document.createElement('div');
+            dots.className = 'pagination-dots';
+            for (let p = 0; p <pageCount; p++) {
+                const dot = document.createElement('button');
+                dot.className = 'pagination-dot' + (p === page ? ' active-' + gallery : '');
+                dot.setAttribute('aria-label', 'Ir al grupo ' + (p + 1));
+                dot.addEventListener('click', () => goToPage(gallery, p, total));
+                dots.appendChild(dot);
+            }
+            pagEl.appendChild(dots);
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'pagination-btn';
+            nextBtn.innerHTML = '<span class="pagination-arrow">&#8594;</span>';
+            nextBtn.setAttribute('aria-label', 'Siguiente grupo');
+            nextBtn.disabled = (page >= pageCount - 1);
+            nextBtn.addEventListener('click', () => goToPage(gallery, page+1, total));
+            pagEl.appendChild(nextBtn);
+        }
+        function goToPage(gallery, page, total) {
+            galleryPage[gallery] = page;
+            buildGrid('grid-' + gallery, total, gallery, page);
+            // document.getElementById('galeria-' + gallery).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+        buildGrid('grid-rosa', countPhotos('rosa'), 'rosa', 0);
+        buildGrid('grid-azul', countPhotos('azul'), 'azul', 0);
+        buildGrid('grid-amarillo', countPhotos('amarillo'), 'amarillo', 0);
+        buildGrid('grid-verde', countPhotos('verde'), 'verde', 0);
+        buildGrid('grid-rojonaranja', countPhotos('rojonaranja'), 'rojonaranja', 0);
+        buildGrid('grid-gris', countPhotos('gris'), 'gris', 0);
+        buildGrid('grid-multicolor', countPhotos('multicolor'), 'multicolor', 0);
+
+        function openImg(src) {
+            cursor.style.border = '1.5px solid white';
+
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-img').style.display = 'block';
+            lightbox.classList.add('active');
+        }
+        function closeLightbox() {
+            cursor.style.border = '1.5px solid var(--ink)';
+
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        function changeImg(previous) {
+            const srcOrigin =  document.getElementById('lightbox-img').src;
+            const gallery = srcOrigin.split('/')[srcOrigin.split('/').length-2];
+            const src = srcOrigin.split('/')[srcOrigin.split('/').length-1];
+            const imgNumber = Number(srcOrigin.split('/')[srcOrigin.split('/').length-1].split('.')[0]);
+            const photos_gallery = Object.keys(photos).filter(k => k.includes(gallery));
+
+            let next = previous ? imgNumber-1 : imgNumber+1;
+            if (next == 0) {
+                next = photos_gallery.length - 1;
+            }
+            if (next == photos_gallery.length) {
+                next = 1;
+            }
+
+            const lightbox = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = photos[gallery + '_' + (next-1)];
+        }
+
+        // CURSOR
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0, moveTimer;
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX; mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px';
+            cursor.classList.add('moving');
+            clearTimeout(moveTimer);
+            moveTimer = setTimeout(() => cursor.classList.remove('moving'), 120);
+            if (true) {
+                points.push({x: mouseX, y: mouseY, t: Date.now(), c: rainbowColors[Math.floor(Math.random() * rainbowColors.length)]})
+                if (points.length > 120) points.shift();
+            }
+        });
+
+        // RAINBOW
+        const rainbow = document.getElementById('rainbow');
+        const ctx = rainbow.getContext('2d');
+
+        function resizeRainbow() {
+            rainbow.width = window.innerWidth;
+            rainbow.height = window.innerHeight;
+        }
+        resizeRainbow();
+        window.addEventListener('resize', resizeRainbow);
+
+        let points = [];
+        const rainbowColors = ['#E8A4B8', '#FF6B6B', '#FF9F43', '#FECA57', '#5BBFBF', '#54A0FF', '#A29BFE', '#E8C85A', '#00D2D3', '#FF9FF3'];
+
+        function catmullRomSegment(ctx, p0, p1, p2, p3) {
+            // Catmull-Rom to bezier conversion
+            const cp1x = p1.x + (p2.x - p0.x) /6;
+            const cp1y = p1.y + (p2.y - p0.y) /6;
+            const cp2x = p2.x - (p3.x - p1.x) /6;
+            const cp2y = p2.y - (p3.y - p1.y) /6;
+            ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+        }
+
+        function drawRainbow() {
+            ctx.clearRect(0, 0, rainbow.width, rainbow.height);
+            if (points.length > 3) {
+                const now = Date.now(); const maxAge = 1400;
+                points = points.filter(p => now - p.t < maxAge);
+
+                // Draw segments with bezier curves
+                for (let i = 1; i < points.length - 2; i++) {
+                    const p0 = points[Math.max(0, i-1)];
+                    const p1 = points[i];
+                    const p2 = points[i+1];
+                    const p3 = points[Math.min(points.length-1, i+2)];
+                    const age = now - p2.t;
+                    const alpha = Math.max(0, 1 - age / maxAge);
+                    if (alpha < 0.01) continue;
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    catmullRomSegment(ctx, p0, p1, p2, p3);
+                    ctx.strokeStyle = p2.c;
+                    ctx.lineWidth = Math.max(0.4, 3 * alpha);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.globalAlpha = alpha * 0.72;
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
+            }
+            requestAnimationFrame(drawRainbow);
+        }
+        drawRainbow();
+
+        // MENU
+        const navMenuBtn = document.getElementById('navMenuBtn');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+        const nddc = document.getElementById('nddc');
+        nddc.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+        navMenuBtn.addEventListener('click', () => {
+            const open = sideMenu.classList.toggle('open');
+            navMenuBtn.classList.toggle('open', open);
+            overlay.classList.toggle('active', open);
+        });
+        function closeMenu() {
+            closeBW();
+            sideMenu.classList.remove('open');
+            navMenuBtn.classList.remove('open');
+            overlay.classList.remove('active');
+        }
+        
+        // ── MENU LINK HOVER COLORS ──────────────────────────────────────────────────
+        document.querySelectorAll('.menu-link[data-hcolor]').forEach(link => {
+            const col = link.getAttribute('data-hcolor');
+            link.addEventListener('mouseenter', () => {link.style.color = col;});
+            link.addEventListener('mouseleave', () => {link.style.color = '';});
+        });
+
+        // EMPRESAS
+        const track = document.getElementById('track');
+        track.innerHTML += track.innerHTML;
+        track.innerHTML += track.innerHTML;
+
+        let pos = 0;
+        const velocidad = 1;
+        function animar() {
+            pos += velocidad;
+            if (pos >= track.scrollWidth / 4) {
+                pos = 0;
+            }
+            track.style.transform = `translateX(-${pos}px)`;
+            requestAnimationFrame(animar);
+        }
+        animar();
+    </script>
+</body>
+</html>
